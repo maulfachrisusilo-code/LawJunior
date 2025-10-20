@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Land and Waste Management Quiz (Junior High)</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f0f9f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .quiz-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 700px;
+    }
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+    .question {
+      font-weight: 600;
+      color: #333;
+    }
+    .options label {
+      display: block;
+      background: #e8f5e9;
+      border-radius: 10px;
+      margin: 8px 0;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options label:hover {
+      background: #c8e6c9;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #43a047;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2e7d32;
+    }
+    #result {
+      text-align: center;
+      font-weight: bold;
+      color: #1b5e20;
+      margin-top: 20px;
+    }
+    .correct { color: green; font-weight: bold; }
+    .wrong { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🌍 Land & Waste Management Quiz / Kuis Pengelolaan Lahan & Sampah</h1>
+    <div id="quiz"></div>
+    <div style="text-align:center;">
+      <button id="prevBtn" onclick="prevQuestion()">⬅️ Back</button>
+      <button id="nextBtn" onclick="nextQuestion()">Next ➡️</button>
+      <button id="submitBtn" onclick="submitQuiz()">Submit ✅</button>
+      <button id="restartBtn" onclick="restartQuiz()">🔁 Restart</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {q:"1. Which of the following can reduce plastic waste? / Manakah yang dapat mengurangi limbah plastik?",options:["Burning plastic / Membakar plastik","Recycling / Daur ulang","Using cloth bags / Menggunakan tas kain","Throwing plastic in rivers / Membuang plastik ke sungai"],correct:[1,2]},
+      {q:"2. What is compost made from? / Kompos dibuat dari apa?",options:["Organic waste / Sampah organik","Plastic waste / Sampah plastik","Metal waste / Sampah logam","Paper waste / Sampah kertas"],correct:[0]},
+      {q:"3. Which is a renewable resource? / Manakah yang merupakan sumber daya terbarukan?",options:["Coal / Batu bara","Solar energy / Energi surya","Oil / Minyak bumi","Natural gas / Gas alam"],correct:[1]},
+      {q:"4. What happens when too much chemical fertilizer is used? / Apa yang terjadi jika pupuk kimia digunakan berlebihan?",options:["Soil becomes poor / Tanah menjadi tidak subur","Plants grow better / Tanaman tumbuh lebih baik","Soil becomes hard / Tanah menjadi keras","Soil pollution increases / Pencemaran tanah meningkat"],correct:[0,3]},
+      {q:"5. Which of these is biodegradable? / Manakah yang dapat terurai secara alami?",options:["Banana peel / Kulit pisang","Glass bottle / Botol kaca","Plastic bag / Kantong plastik","Metal can / Kaleng logam"],correct:[0]},
+      {q:"6. What is the main cause of land pollution? / Apa penyebab utama pencemaran tanah?",options:["Improper waste disposal / Pembuangan sampah sembarangan","Planting trees / Menanam pohon","Composting / Membuat kompos","Using renewable energy / Menggunakan energi terbarukan"],correct:[0]},
+      {q:"7. Which process turns waste into useful materials? / Proses apa yang mengubah limbah menjadi bahan berguna?",options:["Recycling / Daur ulang","Littering / Membuang sampah sembarangan","Burning waste / Membakar limbah","Burying waste / Mengubur limbah"],correct:[0]},
+      {q:"8. What gas is produced in landfills? / Gas apa yang dihasilkan dari tempat pembuangan sampah?",options:["Oxygen / Oksigen","Methane / Metana","Carbon dioxide / Karbon dioksida","Hydrogen / Hidrogen"],correct:[1,2]},
+      {q:"9. Why is recycling important? / Mengapa daur ulang penting?",options:["Saves resources / Menghemat sumber daya","Increases pollution / Meningkatkan polusi","Reduces landfill waste / Mengurangi sampah di TPA","Wastes energy / Menghabiskan energi"],correct:[0,2]},
+      {q:"10. What should we do with batteries? / Apa yang harus kita lakukan dengan baterai?",options:["Throw in trash / Buang ke tempat sampah","Recycle properly / Daur ulang dengan benar","Burn / Bakar","Leave on ground / Biarkan di tanah"],correct:[1]},
+      {q:"11. Which waste can be turned into biogas? / Limbah apa yang dapat dijadikan biogas?",options:["Food waste / Sampah makanan","Plastic waste / Sampah plastik","Metal waste / Sampah logam","Glass waste / Sampah kaca"],correct:[0]},
+      {q:"12. What does 3R stand for? / Apa kepanjangan dari 3R?",options:["Reduce, Reuse, Recycle","Repeat, Repair, Replace","Recycle, Remove, Restore","Reuse, Rebuild, Reduce"],correct:[0]},
+      {q:"13. What is one way to prevent soil erosion? / Salah satu cara mencegah erosi tanah adalah?",options:["Planting trees / Menanam pohon","Overgrazing / Penggembalaan berlebihan","Deforestation / Penggundulan hutan","Mining / Penambangan"],correct:[0]},
+      {q:"14. Which country practice proper waste segregation? / Negara mana yang terkenal dengan pemilahan sampah yang baik?",options:["Japan / Jepang","Indonesia","Brazil / Brasil","India"],correct:[0]},
+      {q:"15. Which of the following is an effect of land pollution? / Dampak dari pencemaran tanah?",options:["Loss of soil fertility / Hilangnya kesuburan tanah","Cleaner air / Udara lebih bersih","Increase in greenery / Peningkatan kehijauan","More farming / Lebih banyak pertanian"],correct:[0]},
+      {q:"16. What material should not be composted? / Bahan apa yang tidak boleh dikomposkan?",options:["Vegetable scraps / Sisa sayuran","Meat / Daging","Fruit peels / Kulit buah","Dry leaves / Daun kering"],correct:[1]},
+      {q:"17. What technology helps manage city waste? / Teknologi apa yang membantu mengelola sampah kota?",options:["Incinerator / Insinerator","Plastic burning / Pembakaran plastik","Composting bin / Tong kompos","Landfilling / Pembuangan sampah di TPA"],correct:[0,2,3]},
+      {q:"18. Which of these is part of land management? / Manakah yang termasuk dalam pengelolaan lahan?",options:["Urban planning / Perencanaan kota","Mining / Penambangan","Deforestation / Penggundulan hutan","Soil conservation / Konservasi tanah"],correct:[0,3]},
+      {q:"19. Why is waste segregation important? / Mengapa pemilahan sampah penting?",options:["Helps recycling / Membantu daur ulang","Prevents pollution / Mencegah polusi","Saves time / Menghemat waktu","Reduces odor / Mengurangi bau"],correct:[0,1,3]},
+      {q:"20. Which actions show care for the environment? / Tindakan mana yang menunjukkan kepedulian terhadap lingkungan?",options:["Throwing waste in bins / Membuang sampah di tempatnya","Planting trees / Menanam pohon","Burning plastic / Membakar plastik","Saving electricity / Menghemat listrik"],correct:[0,1,3]}
+    ];
+
+    let current = 0;
+    const quiz = document.getElementById("quiz");
+    const result = document.getElementById("result");
+
+    function loadQuestion() {
+      const q = quizData[current];
+      let optionsHTML = "";
+      q.options.forEach((opt, i) => {
+        optionsHTML += `<label><input type="checkbox" name="q${current}" value="${i}"> ${opt}</label>`;
+      });
+      quiz.innerHTML = `<div class="question">${q.q}</div><div class="options">${optionsHTML}</div>`;
+      document.getElementById("prevBtn").style.display = current === 0 ? "none" : "inline-block";
+      document.getElementById("nextBtn").style.display = current === quizData.length - 1 ? "none" : "inline-block";
+      document.getElementById("submitBtn").style.display = current === quizData.length - 1 ? "inline-block" : "none";
+    }
+
+    function nextQuestion() { current++; loadQuestion(); }
+    function prevQuestion() { current--; loadQuestion(); }
+
+    function submitQuiz() {
+      let score = 0;
+      let feedback = "<h2>Result / Hasil</h2>";
+      quizData.forEach((q, index) => {
+        const selected = [...document.querySelectorAll(`input[name='q${index}']:checked`)].map(i => parseInt(i.value));
+        const correctSet = new Set(q.correct);
+        const selectedSet = new Set(selected);
+        
+        // ✅ FIX: Correct if all correct answers are selected and no wrong ones
+        const isCorrect = q.correct.every(a => selectedSet.has(a)) && [...selectedSet].every(a => correctSet.has(a));
+        
+        if (isCorrect) score++;
+        feedback += `<p>${q.q}<br>`;
+        q.options.forEach((opt, i) => {
+          if (correctSet.has(i)) feedback += `<span class='correct'>✔ ${opt}</span><br>`;
+          else if (selectedSet.has(i)) feedback += `<span class='wrong'>✖ ${opt}</span><br>`;
+          else feedback += `${opt}<br>`;
+        });
+        feedback += "</p><hr>";
+      });
+      result.innerHTML = `You scored ${score} out of ${quizData.length}<br><br>${feedback}`;
+      quiz.innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("prevBtn").style.display = "none";
+      document.getElementById("submitBtn").style.display = "none";
+    }
+
+    function restartQuiz() {
+      current = 0;
+      result.innerHTML = "";
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
